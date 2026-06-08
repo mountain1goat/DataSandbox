@@ -1,0 +1,50 @@
+@import url('https://googleapis.com');
+
+:root {
+  --color-bg-dark: #031A63;
+  --color-accent-primary: #0672C9;
+  --color-accent-secondary: #6D94E6;
+  --color-text-primary: #D4E1F4;
+  --color-text-on-accent: #FFFFFF;
+  --color-border: #0635C9;
+
+  --font-heading: 'Poppins', sans-serif;
+  --font-subheading: 'Montserrat', sans-serif;
+  --font-body: 'Open Sans', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--color-bg-dark);
+  background: radial-gradient(ellipse at top, #031A63 0%, #010b2e 50%, #000000 100%);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  background-color: #010b2e;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-accent-secondary);
+  border-radius: 5px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
