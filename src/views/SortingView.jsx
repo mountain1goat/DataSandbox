@@ -45,6 +45,7 @@ function SortingView({ subView }) {
   const [analysisAlgo2, setAnalysisAlgo2] = useState('quick');
   const [isBenchmarking, setIsBenchmarking] = useState(false);
   const [showAnalysisResults, setShowAnalysisResults] = useState(false);
+  const [analysisError, setAnalysisError] = useState('');
 
   const [arraySize, setArraySize] = useState(100); 
   const [raceArray1, setRaceArray1] = useState([]); 
@@ -160,16 +161,18 @@ function SortingView({ subView }) {
 
   // чтобы сортировки не были одинаковыми
   const handleAlgoChange = (algoNum, newValue) => {
+    setAnalysisError(''); 
+
     if (algoNum === 1) {
       if (newValue === analysisAlgo2) {
-        const otherOptions = ['bubble', 'selection', 'quick'].filter(v => v !== newValue);
-        setAnalysisAlgo2(otherOptions[0]);
+        setAnalysisError('Ошибка: Нельзя выбрать два одинаковых алгоритма. Измените второй алгоритм.');
+        return;
       }
       setAnalysisAlgo1(newValue);
     } else {
       if (newValue === analysisAlgo1) {
-        const otherOptions = ['bubble', 'selection', 'quick'].filter(v => v !== newValue);
-        setAnalysisAlgo1(otherOptions[0]);
+        setAnalysisError('Ошибка: Нельзя выбрать два одинаковых алгоритма. Измените первый алгоритм.');
+        return;
       }
       setAnalysisAlgo2(newValue);
     }
@@ -177,6 +180,11 @@ function SortingView({ subView }) {
 
   // Функция расчетов гонки алгоритмов
   const runAnalysis = () => {
+    setAnalysisError(''); 
+    if (analysisAlgo1 === analysisAlgo2) {
+      setAnalysisError('Ошибка: Нельзя запускать гонку с двумя одинаковыми алгоритмами.');
+      return;
+    }
     setIsBenchmarking(true);
     setShowAnalysisResults(false);
     
@@ -973,6 +981,18 @@ function SortingView({ subView }) {
                   <option value="quick">Быстрая сортировка (Quick)</option>
                 </select>
               </div>
+
+              {analysisError && (
+                <div style={{ 
+                  color: '#ff3b30', 
+                  fontSize: '12px', 
+                  marginTop: '8px', 
+                  fontWeight: 'bold', 
+                  width: '100%' 
+                }}>
+                  {analysisError}
+                </div>
+              )}
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <label style={{ fontSize: '11px', fontWeight: 'bold', color: '#6D94E6' }}>ОБЪЕМ ДАННЫХ (N)</label>
